@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-235103-7938-PalindromicPowerConjugacy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be a finite alphabet and let $\\varphi\\colon A^*\\to A^*$ be a free-monoid morphism. A word is a palindrome if it equals its reversal. Two morphisms $\\alpha,\\beta\\colon A^*\\to A^*$ are conjugate if one word $w\\in A^*$ satisfies $\\alpha(a)w=w\\beta(a)$ for all $a\\in A$, or satisfies $w\\alpha(a)=\\beta(a)w$ for all $a\\in A$.\n\nCharacterize the morphisms $\\varphi$ for which there exist a positive integer $k$ and a morphism $\\psi\\colon A^*\\to A^*$ such that $\\varphi^k$ is conjugate to $\\psi$ and every letter image $\\psi(a)$ is a palindrome.\n\nThe Lean target asks for an effective characterization. Give a single total computable rule on finite tables of letter images that returns true exactly for morphisms with this property.",
+          "title": "Ambrož–Kadlec–Masáková–Pelantová, Section 7(i), on powers conjugate to morphisms with palindromic letter images",
+          "value": "A criterion would identify, from the letter images alone, which morphisms can be iterated and conjugated to one that sends every letter to a palindrome."
+        },
+        "zh": {
+          "statement": "设 $A$ 为有限字母表，$\\varphi\\colon A^*\\to A^*$ 为自由幺半群的自同态。若一个字等于自身的反转，就称它为回文。若存在同一个字 $w\\in A^*$，使 $\\alpha(a)w=w\\beta(a)$ 对所有 $a\\in A$ 成立，或使 $w\\alpha(a)=\\beta(a)w$ 对所有 $a\\in A$ 成立，就称两个自同态 $\\alpha,\\beta\\colon A^*\\to A^*$ 共轭。\n\n刻画满足下述性质的自同态 $\\varphi$。存在正整数 $k$ 和自同态 $\\psi\\colon A^*\\to A^*$，使 $\\varphi^k$ 与 $\\psi$ 共轭，且每个字母像 $\\psi(a)$ 都是回文。\n\nLean 目标采用有效刻画。给出一个统一的全可计算判据，以有限的字母像表为输入，判据返回真当且仅当对应的自同态具有上述性质。",
+          "title": "Ambrož–Kadlec–Masáková–Pelantová 第 7 节第 (i) 问：正幂共轭到各字母像均为回文的自同态",
+          "value": "这样的判据可以直接从字母像判断哪些自同态经迭代和共轭后能把每个字母映成回文。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Petr Ambrož",
+          "Ondřej Kadlec",
+          "Zuzana Masáková",
+          "Edita Pelantová"
+        ],
+        "locator": "§7(i), printed p. 14 of arXiv:1812.00711v2. Conjugacy is defined in §3, Definition 6, p. 5.",
+        "path": "README.md",
+        "prior_credit": "Ambrož, Kadlec, Masáková and Pelantová give the Fibonacci third-power conjugacy in §4 and the palindromic Thue–Morse square in Example 3 and §4. Labbé and Pelantová relate conjugacy to reversal to class P in Lemma 20 of arXiv:1409.7510v2, including palindromic letter images in the even-length case of the conjugating word between the extreme conjugates. Their Theorem 1 concerns powers conjugate to class P for primitive marked morphisms with palindromic fixed points.",
+        "revision": "79036d8b38ffe83e79da41ae32eff25894432ae8",
+        "sha256": "fb75d1a46b3b8c0cb89bcb21305887a212ce9e3357a946be588e06c46f2a0ffa"
+      },
+      "state": "preparing",
+      "target_digest": "824ed59af9424aed3130d009371117b0f0d20a28445c22bd69bed3f7f9818584"
+    }
+  }
 }
