@@ -24,6 +24,30 @@
           "value": "这样的判据可以直接从字母像判断哪些自同态经迭代和共轭后能把每个字母映成回文。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty letter images and an empty conjugating word are allowed. The empty alphabet has a witness at exponent one. Zero is excluded because the identity always has palindrome images.",
+        "correspondence": {
+          "conclusion": "An effective characterization of existence of a positive power as a Boolean test on finite image tables.",
+          "correspondence": "Fin n and List represent finite alphabets and words, and List.ofFn preserves the ordered letter-image table. The target represents a uniform computable criterion with correctness in both directions.",
+          "definitions": "The finite free monoid and reversal are in §2. The two allowed orientations of conjugacy are in §3, Definition 6.",
+          "hypotheses": "All finite alphabets up to relabelling, including erasing morphisms, with no primitivity or fixed-point premise. The conjugate is on the same alphabet.",
+          "reviewer": "site-review-uMNjgCwseSekY-Zii55pvXhPRB16KeNUiVogt5U8tI4",
+          "scope": "The authors leave the form of the characterization open. The bilingual text expressly chooses the effective formulation. The nearby questions on factor length, prefix costs, recurrence, and fixed points concern distinct properties.",
+          "source_statement": "arXiv:1812.00711v2, §7(i), p. 14, asks for which morphisms a power can be conjugated to a morphism in which the image of every letter is a palindrome."
+        },
+        "dependencies": "Mathlib.Computability.Partrec provides Computable on encoded finite data. The target uses ordinary List reversal, concatenation, flatMap, and ofFn.",
+        "domains": "All finite alphabets up to relabelling, including erasing morphisms, with no primitivity or fixed-point premise. The conjugate is on the same alphabet.",
+        "evidence": {
+          "audit_sha256": "b532e831735f86a8c5fe4b8bba671b967546b600c6cc6e89a5e9748584bdb69a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "af62cd7508a7c6d14d56104768e82f0c47315110a199b5756d0b0dfaa00b483e"
+        },
+        "nonvacuity": "The Fibonacci cube with common word aba and the Thue–Morse square with the empty common word give two positive inputs. The image table has one row for each letter.",
+        "preparer": "site-publication-79036d8b38ffe83e79da41ae32eff25894432ae8",
+        "reviewer": "site-review-uMNjgCwseSekY-Zii55pvXhPRB16KeNUiVogt5U8tI4",
+        "source_sha256": "fb75d1a46b3b8c0cb89bcb21305887a212ce9e3357a946be588e06c46f2a0ffa",
+        "target_digest": "824ed59af9424aed3130d009371117b0f0d20a28445c22bd69bed3f7f9818584"
+      },
       "source": {
         "authors": [
           "Petr Ambrož",
@@ -37,7 +61,7 @@
         "revision": "79036d8b38ffe83e79da41ae32eff25894432ae8",
         "sha256": "fb75d1a46b3b8c0cb89bcb21305887a212ce9e3357a946be588e06c46f2a0ffa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "824ed59af9424aed3130d009371117b0f0d20a28445c22bd69bed3f7f9818584"
     }
   }
