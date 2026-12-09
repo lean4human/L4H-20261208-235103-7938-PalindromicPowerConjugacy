@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a finite alphabet and let $\\varphi\\colon A^*\\to A^*$ be a free-monoid morphism.",
+      "id": "finite-morphisms",
+      "lean_fragment": "def PalindromicPower.Morphism (n : ℕ) := Fin n → List (Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two morphisms $\\alpha,\\beta\\colon A^*\\to A^*$ are conjugate if one word $w\\in A^*$ satisfies $\\alpha(a)w=w\\beta(a)$ for all $a\\in A$, or satisfies $w\\alpha(a)=\\beta(a)w$ for all $a\\in A$.",
+      "id": "common-word-conjugacy",
+      "lean_fragment": "def PalindromicPower.Conjugate {n : ℕ} (φ ψ : PalindromicPower.Morphism n) : Prop :=\n  ∃ w : List (Fin n),\n    (∀ a, φ a ++ w = w ++ ψ a) ∨ (∀ a, w ++ φ a = ψ a ++ w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Characterize the morphisms $\\varphi$ for which there exist a positive integer $k$ and a morphism $\\psi\\colon A^*\\to A^*$ such that $\\varphi^k$ is conjugate to $\\psi$ and every letter image $\\psi(a)$ is a palindrome.",
+      "id": "positive-power-and-palindrome-images",
+      "lean_fragment": "def PalindromicPower.HasPalindromicPower {n : ℕ} (φ : PalindromicPower.Morphism n) : Prop :=\n  ∃ k : ℕ, 0 < k ∧\n    ∃ ψ : PalindromicPower.Morphism n,\n      (∀ a, (ψ a).reverse = ψ a) ∧\n        PalindromicPower.Conjugate (fun a => PalindromicPower.iterate φ k [a]) ψ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asks for an effective characterization. Give a single total computable rule on finite tables of letter images that returns true exactly for morphisms with this property.",
+      "id": "effective-characterization",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ classify : List (List ℕ) → Bool,\n    Computable classify ∧\n      ∀ (n : ℕ) (φ : PalindromicPower.Morphism n),\n        classify (PalindromicPower.imageTable φ) = true ↔\n          PalindromicPower.HasPalindromicPower φ\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-79036d8b38ffe83e79da41ae32eff25894432ae8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies the effective form of §7(i), a total computable test for whether a positive iterate is conjugate to a morphism with palindromic letter images.",
+      "credit": "Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová posed §7(i) and supplied the two positive examples. Labbé and Pelantová establish the special cases described in arXiv:1409.7510v2, Lemma 20 and Theorem 1.",
+      "motivation": "The Fibonacci cube and the Thue–Morse square used in the source lead to a classification problem for finite free-monoid endomorphisms.",
+      "statement": "Let $A$ be a finite alphabet and let $\\varphi\\colon A^*\\to A^*$ be a free-monoid morphism. A word is a palindrome if it equals its reversal. Two morphisms $\\alpha,\\beta\\colon A^*\\to A^*$ are conjugate if one word $w\\in A^*$ satisfies $\\alpha(a)w=w\\beta(a)$ for all $a\\in A$, or satisfies $w\\alpha(a)=\\beta(a)w$ for all $a\\in A$.\n\nCharacterize the morphisms $\\varphi$ for which there exist a positive integer $k$ and a morphism $\\psi\\colon A^*\\to A^*$ such that $\\varphi^k$ is conjugate to $\\psi$ and every letter image $\\psi(a)$ is a palindrome.\n\nThe Lean target asks for an effective characterization. Give a single total computable rule on finite tables of letter images that returns true exactly for morphisms with this property.",
+      "title": "Ambrož–Kadlec–Masáková–Pelantová, Section 7(i), on powers conjugate to morphisms with palindromic letter images"
+    },
+    "zh": {
+      "contribution": "Lean 给出第 7 节第 (i) 问的有效形式，要求一个总可计算判据来判断是否有正幂共轭到各字母像均为回文的自同态。",
+      "credit": "Petr Ambrož、Ondřej Kadlec、Zuzana Masáková、Edita Pelantová 提出原问并给出两个肯定实例。Labbé 与 Pelantová 在 arXiv:1409.7510v2 的引理 20 和定理 1 证明相关特例。",
+      "motivation": "原文使用的 Fibonacci 自同态三次幂和 Thue–Morse 自同态二次幂引出有限字母表上自由幺半群自同态的分类问题。",
+      "statement": "设 $A$ 为有限字母表，$\\varphi\\colon A^*\\to A^*$ 为自由幺半群的自同态。若一个字等于自身的反转，就称它为回文。若存在同一个字 $w\\in A^*$，使 $\\alpha(a)w=w\\beta(a)$ 对所有 $a\\in A$ 成立，或使 $w\\alpha(a)=\\beta(a)w$ 对所有 $a\\in A$ 成立，就称两个自同态 $\\alpha,\\beta\\colon A^*\\to A^*$ 共轭。\n\n刻画满足下述性质的自同态 $\\varphi$。存在正整数 $k$ 和自同态 $\\psi\\colon A^*\\to A^*$，使 $\\varphi^k$ 与 $\\psi$ 共轭，且每个字母像 $\\psi(a)$ 都是回文。\n\nLean 目标采用有效刻画。给出一个统一的全可计算判据，以有限的字母像表为输入，判据返回真当且仅当对应的自同态具有上述性质。",
+      "title": "Ambrož–Kadlec–Masáková–Pelantová 第 7 节第 (i) 问：正幂共轭到各字母像均为回文的自同态"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-235103-7938-PalindromicPowerConjugacy",
+  "review_scope": {
+    "boundary_cases": "Empty letter images and an empty conjugating word are allowed. The empty alphabet has a witness at exponent one. Zero is excluded because the identity always has palindrome images.",
+    "correspondence": {
+      "conclusion": "An effective characterization of existence of a positive power as a Boolean test on finite image tables.",
+      "correspondence": "Fin n and List represent finite alphabets and words, and List.ofFn preserves the ordered letter-image table. The target represents a uniform computable criterion with correctness in both directions.",
+      "definitions": "The finite free monoid and reversal are in §2. The two allowed orientations of conjugacy are in §3, Definition 6.",
+      "hypotheses": "All finite alphabets up to relabelling, including erasing morphisms, with no primitivity or fixed-point premise. The conjugate is on the same alphabet.",
+      "reviewer": "site-review-uMNjgCwseSekY-Zii55pvXhPRB16KeNUiVogt5U8tI4",
+      "scope": "The authors leave the form of the characterization open. The bilingual text expressly chooses the effective formulation. The nearby questions on factor length, prefix costs, recurrence, and fixed points concern distinct properties.",
+      "source_statement": "arXiv:1812.00711v2, §7(i), p. 14, asks for which morphisms a power can be conjugated to a morphism in which the image of every letter is a palindrome."
+    },
+    "dependencies": "Mathlib.Computability.Partrec provides Computable on encoded finite data. The target uses ordinary List reversal, concatenation, flatMap, and ofFn.",
+    "domains": "All finite alphabets up to relabelling, including erasing morphisms, with no primitivity or fixed-point premise. The conjugate is on the same alphabet.",
+    "nonvacuity": "The Fibonacci cube with common word aba and the Thue–Morse square with the empty common word give two positive inputs. The image table has one row for each letter.",
+    "preparer": "site-publication-79036d8b38ffe83e79da41ae32eff25894432ae8",
+    "reviewer": "site-review-uMNjgCwseSekY-Zii55pvXhPRB16KeNUiVogt5U8tI4",
+    "source_sha256": "fb75d1a46b3b8c0cb89bcb21305887a212ce9e3357a946be588e06c46f2a0ffa",
+    "target_digest": "824ed59af9424aed3130d009371117b0f0d20a28445c22bd69bed3f7f9818584"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Petr Ambrož",
+      "Ondřej Kadlec",
+      "Zuzana Masáková",
+      "Edita Pelantová"
+    ],
+    "locator": "§7(i), printed p. 14 of arXiv:1812.00711v2. Conjugacy is defined in §3, Definition 6, p. 5.",
+    "path": "README.md",
+    "prior_credit": "Ambrož, Kadlec, Masáková and Pelantová give the Fibonacci third-power conjugacy in §4 and the palindromic Thue–Morse square in Example 3 and §4. Labbé and Pelantová relate conjugacy to reversal to class P in Lemma 20 of arXiv:1409.7510v2, including palindromic letter images in the even-length case of the conjugating word between the extreme conjugates. Their Theorem 1 concerns powers conjugate to class P for primitive marked morphisms with palindromic fixed points.",
+    "revision": "79036d8b38ffe83e79da41ae32eff25894432ae8",
+    "sha256": "fb75d1a46b3b8c0cb89bcb21305887a212ce9e3357a946be588e06c46f2a0ffa"
+  },
+  "source_digest": "fb75d1a46b3b8c0cb89bcb21305887a212ce9e3357a946be588e06c46f2a0ffa",
+  "sources": {
+    "README.md": {
+      "sha256": "fb75d1a46b3b8c0cb89bcb21305887a212ce9e3357a946be588e06c46f2a0ffa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Computability.Partrec\n\n/-!\nAmbrož, Kadlec, Masáková and Pelantová, arXiv:1812.00711v2,\n§7(i), with the conjugacy of Definition 6.\n-/\n\n/-- The images of the generators of the free monoid on `Fin n`. -/\ndef PalindromicPower.Morphism (n : ℕ) := Fin n → List (Fin n)\n\n/-- Iteration of the morphism on words, extending the letter map by concatenation. -/\ndef PalindromicPower.iterate {n : ℕ} (φ : PalindromicPower.Morphism n) :\n    ℕ → List (Fin n) → List (Fin n)\n  | 0, word => word\n  | k + 1, word => (PalindromicPower.iterate φ k word).flatMap φ\n\n/-- A common word and a common orientation witness conjugacy for every letter. -/\ndef PalindromicPower.Conjugate {n : ℕ} (φ ψ : PalindromicPower.Morphism n) : Prop :=\n  ∃ w : List (Fin n),\n    (∀ a, φ a ++ w = w ++ ψ a) ∨ (∀ a, w ++ φ a = ψ a ++ w)\n\ndef PalindromicPower.HasPalindromicPower {n : ℕ} (φ : PalindromicPower.Morphism n) : Prop :=\n  ∃ k : ℕ, 0 < k ∧\n    ∃ ψ : PalindromicPower.Morphism n,\n      (∀ a, (ψ a).reverse = ψ a) ∧\n        PalindromicPower.Conjugate (fun a => PalindromicPower.iterate φ k [a]) ψ\n\n/-- The ordered table of letter images, with letters represented by their natural indices. -/\ndef PalindromicPower.imageTable {n : ℕ} (φ : PalindromicPower.Morphism n) : List (List ℕ) :=\n  List.ofFn fun a => (φ a).map Fin.val\n\n/-- An effective characterization by a single computable rule on finite image tables. -/\ndef wishpool_target_prop : Prop :=\n  ∃ classify : List (List ℕ) → Bool,\n    Computable classify ∧\n      ∀ (n : ℕ) (φ : PalindromicPower.Morphism n),\n        classify (PalindromicPower.imageTable φ) = true ↔\n          PalindromicPower.HasPalindromicPower φ\n",
+    "state": "preparing",
+    "target_digest": "824ed59af9424aed3130d009371117b0f0d20a28445c22bd69bed3f7f9818584"
+  },
+  "target_id": "proposition"
+}
