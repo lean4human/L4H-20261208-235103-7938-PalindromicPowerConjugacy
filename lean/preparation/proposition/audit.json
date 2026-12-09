@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty letter images and an empty conjugating word are allowed. The empty alphabet has a witness at exponent one. Zero is excluded because the identity always has palindrome images.",
+      "clause": "finite-morphisms",
+      "conclusion": "PalindromicPower.Morphism represents the endomorphisms of the free monoid in §2.",
+      "definitions": "Fin n gives a relabelling of the alphabet. A list of letters represents a word. A table of letter images uniquely extends by concatenation.",
+      "dependencies": "Mathlib.Computability.Partrec provides Computable on encoded finite data. The target uses ordinary List reversal, concatenation, flatMap, and ofFn.",
+      "hypotheses": "Each row is a word on the same alphabet, and empty rows are permitted.",
+      "nonvacuity": "The Fibonacci cube with common word aba and the Thue–Morse square with the empty common word give two positive inputs. The image table has one row for each letter.",
+      "quantifiers": "The ambient alphabet has arbitrary finite size n. The classifier correctness clause ranges over every table of letter images on Fin n.",
+      "scope_and_credit": "Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová posed §7(i) and supplied the two positive examples. Labbé and Pelantová establish the special cases described in arXiv:1409.7510v2, Lemma 20 and Theorem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty letter images and an empty conjugating word are allowed. The empty alphabet has a witness at exponent one. Zero is excluded because the identity always has palindrome images.",
+      "clause": "common-word-conjugacy",
+      "conclusion": "The two disjuncts are precisely Definition 6.",
+      "definitions": "List append is the free-monoid product. The word existential is outside the disjunction, with a universal letter quantifier in each branch.",
+      "dependencies": "Mathlib.Computability.Partrec provides Computable on encoded finite data. The target uses ordinary List reversal, concatenation, flatMap, and ofFn.",
+      "hypotheses": "Both morphisms and the common word use the same alphabet.",
+      "nonvacuity": "The Fibonacci cube with common word aba and the Thue–Morse square with the empty common word give two positive inputs. The image table has one row for each letter.",
+      "quantifiers": "One word and one of two equation orientations witness conjugacy for every letter.",
+      "scope_and_credit": "Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová posed §7(i) and supplied the two positive examples. Labbé and Pelantová establish the special cases described in arXiv:1409.7510v2, Lemma 20 and Theorem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty letter images and an empty conjugating word are allowed. The empty alphabet has a witness at exponent one. Zero is excluded because the identity always has palindrome images.",
+      "clause": "positive-power-and-palindrome-images",
+      "conclusion": "The property is existence of a positive iterate conjugate to a morphism with individually palindromic images.",
+      "definitions": "Repeated flatMap from a singleton computes the image under the indicated iterate. A palindrome is a list equal to its reversal.",
+      "dependencies": "Mathlib.Computability.Partrec provides Computable on encoded finite data. The target uses ordinary List reversal, concatenation, flatMap, and ofFn.",
+      "hypotheses": "k is strictly positive. The common-word predicate applies to the entire iterate.",
+      "nonvacuity": "The Fibonacci cube with common word aba and the Thue–Morse square with the empty common word give two positive inputs. The image table has one row for each letter.",
+      "quantifiers": "Some k in the positive naturals and a conjugate morphism ψ on the same alphabet. Every letter image under ψ is required to be a palindrome.",
+      "scope_and_credit": "Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová posed §7(i) and supplied the two positive examples. Labbé and Pelantová establish the special cases described in arXiv:1409.7510v2, Lemma 20 and Theorem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty letter images and an empty conjugating word are allowed. The empty alphabet has a witness at exponent one. Zero is excluded because the identity always has palindrome images.",
+      "clause": "effective-characterization",
+      "conclusion": "The Boolean rule is true if and only if the positive-power property holds. The prose identifies this as the effective formulation of the original classification request.",
+      "definitions": "The table is ordered by letter index. Its row count records n, and each entry records the index of the corresponding output letter.",
+      "dependencies": "Mathlib.Computability.Partrec provides Computable on encoded finite data. The target uses ordinary List reversal, concatenation, flatMap, and ofFn.",
+      "hypotheses": "Computability is total on finite natural-number tables. The correctness equivalence is required for tables interpreted on their declared alphabet.",
+      "nonvacuity": "The Fibonacci cube with common word aba and the Thue–Morse square with the empty common word give two positive inputs. The image table has one row for each letter.",
+      "quantifiers": "One computable Boolean rule works for every size n and every morphism on Fin n.",
+      "scope_and_credit": "Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová posed §7(i) and supplied the two positive examples. Labbé and Pelantová establish the special cases described in arXiv:1409.7510v2, Lemma 20 and Theorem 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "af62cd7508a7c6d14d56104768e82f0c47315110a199b5756d0b0dfaa00b483e",
+  "repository": "lean4human/L4H-20261208-235103-7938-PalindromicPowerConjugacy",
+  "reviewer_operation": "site-review-uMNjgCwseSekY-Zii55pvXhPRB16KeNUiVogt5U8tI4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and registered Target.lean at 79036d8b38ffe83e79da41ae32eff25894432ae8 agree with the finite free-monoid morphism and reversal in §2 and the two common-word equations in §3, Definition 6. In §7(i), printed p. 14 of arXiv:1812.00711v2, Ambrož, Kadlec, Masáková and Pelantová ask which morphisms admit a power conjugate to a morphism whose letter images are palindromes. The manuscript adopts an effective reading of determining which morphisms qualify. The Lean proposition asks for a total computable Boolean rule that is correct in both directions on every valid finite image table. The alphabet is arbitrary and finite, erasing letter images are allowed, and the exponent is strictly positive. The frozen target and the two illustrative instances from the preprint were compiled independently. The cited instances establish the property for the Fibonacci and Thue–Morse morphisms. The original question is recorded as open in the cited version.",
+  "source_digest": "fb75d1a46b3b8c0cb89bcb21305887a212ce9e3357a946be588e06c46f2a0ffa",
+  "target_id": "proposition"
+}
